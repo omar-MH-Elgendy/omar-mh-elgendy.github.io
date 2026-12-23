@@ -43,7 +43,7 @@
 <p class="lead">A database I designed and run for a real e-commerce operation across Amazon, Noon and Jumia. Data flows one way, from raw marketplace feeds to ledgers to reports, so every number in every dashboard comes from the same place.</p>
 
 <div class="meta">
-  <span><b>Role:</b> sole designer and owner (business rules, schema, reporting layer)</span>
+  <span><b>Role:</b> sole designer (business rules, schema, reporting layer) for the seller accounts I analyse and manage as a freelancer</span>
   <span><b>Stack:</b> PostgreSQL, SQL, Python, Power BI</span>
   <span><b>Status:</b> in daily use</span>
 </div>
@@ -59,7 +59,7 @@
 </div>
 
 <h2>The problem</h2>
-<p>Three seller accounts on three marketplaces produced three kinds of numbers that never matched: what the marketplace says it paid, what the sales report says was sold, and what I owe the supplier. A return could be counted as lost revenue in one file and ignored in another, and a failed delivery still carries the supplier's handling fee. Nobody could answer "what did we really earn on this product?" with confidence.</p>
+<p>Four seller accounts on three marketplaces produced three kinds of numbers that never matched: what the marketplace says it paid, what the sales report says was sold, and what each account owes the supplier. A return could be counted as lost revenue in one file and ignored in another, and a failed delivery still carries the supplier's handling fee. Nobody could answer "what did we really earn on this product?" with confidence.</p>
 
 <h2>Architecture: data moves one way</h2>
 <p>Raw files and API pulls land untouched, get unified into core tables, feed the ledgers, and only then reach reports. A page or script may read the ledger or reporting layers, never the raw layer.</p>
@@ -86,7 +86,7 @@
 </table>
 
 <h2>Entity relationship diagram (from the live database)</h2>
-<p><i>Note: the full database has 235 tables, so I simplified the architecture with the help of AI to understand it better. The diagram below shows the 18 core tables with every column exactly as it exists in the database (use the zoom buttons).</i></p>
+<p><i>The full database has 235 tables. The diagram below shows the 18 core tables, with every column as it exists in the live database (use the zoom buttons).</i></p>
 <p>Generated from the live database catalog: real tables, real columns and types, and the foreign keys declared in it. It shows the core of the model: marketplace feed &rarr; unified orders &rarr; order lines, returns and claims &rarr; the money and supplier ledgers.</p>
 <div class="erdbar"><button onclick="erdZ('100%')">Fit to screen</button><button onclick="erdZ('1500px')">Zoom 60%</button><button onclick="erdZ('2400px')">Full size</button><span style="color:#667085">Scroll inside the diagram to pan.</span></div>
 <div class="erd" id="erd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1224" font-family="ui-monospace,Consolas,monospace">

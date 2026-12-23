@@ -1,2 +1,2 @@
-# okinght989-ops.github.io
-Omar M. ElGendy - Data &amp; Operations Analyst portfolio
+# omar-mh-elgendy.github.io
+Portfolio of Omar Mohammed Elgendy, data & operations analyst. Live at https://omar-mh-elgendy.github.io (Arabic: /ar/).

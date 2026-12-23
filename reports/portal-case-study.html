@@ -4,12 +4,12 @@
 <h1>A partner reporting portal where the database, not the screen, decides who sees what</h1>
 <p>Marketplace partners used to get a daily email, a weekly PDF and a Google Sheet. I built a web portal on top of the same numbers, so each partner logs in and sees only their own account: orders, returns, claims, payouts, statements and what they are owed.</p>
 <p><b>Role:</b> sole designer and builder (requirements, data design, security model, sync job, interface). <b>Stack:</b> PostgreSQL, Supabase (Auth + row-level security), Python sync job, React, TypeScript, Vite, Tailwind, Vercel.</p>
-<div class="note"><b>Notes.</b> Partner, supplier and account names are removed from this page. I understand every part of this system and could build it without help; I use an AI coding assistant to save time and effort, and the problem definition, the numbers, the security design and the checks are mine. It is a live internal tool, so the screens below come from a copy of my own code running on generated sample data (the interface is in Egyptian Arabic, as my users are). No client figures appear.</div>
+<div class="note"><b>Notes.</b> Partner, supplier and account names are removed from this page. It is a live internal tool, so the screens below come from a copy of my own code running on generated sample data (the interface is in Egyptian Arabic, as my users are). No client figures appear.</div>
 
 <div class="grid">
 <div class="k"><b>7</b><span>report tables published, nothing else leaves the warehouse</span></div>
 <div class="k"><b>0</b><span>partner-facing access to raw, finance or credential tables</span></div>
-<div class="k"><b>Automated</b><span>isolation test runs on every deploy</span></div>
+<div class="k"><b>Every deploy</b><span>isolation test runs first</span></div>
 <div class="k"><b>To the cent</b><span>sync is checked against the source before it goes live</span></div>
 </div>
 
@@ -28,7 +28,7 @@
 <text x="450" y="165" text-anchor="middle" font-size="12.5" fill="#667085">Only report tables go out. Isolation is enforced in the database, so a front-end bug cannot leak another partner's rows.</text>
 </g></svg>
 
-<h2>The interface</h2><style>figure{margin:22px 0}figure img{width:100%;border:1px solid #e3e5ea;border-radius:10px;background:#fff}figcaption{font-size:15px;color:#667085;margin-top:6px}</style><figure><a href="img/portal-home.png"><img src="img/portal-home.png" alt="Portal home" loading="lazy"></a><figcaption>Home: sales, returns, what the platforms took, profit, and the supplier balance, with a profit bridge that closes to the cent.</figcaption></figure><figure><a href="img/portal-orders.png"><img src="img/portal-orders.png" alt="Orders page" loading="lazy"></a><figcaption>Orders: every line with fees, cost, prep and result, filterable and exportable to Excel.</figcaption></figure><figure><a href="img/portal-returns.png"><img src="img/portal-returns.png" alt="Returns page" loading="lazy"></a><figcaption>Returns: where the returned money went, and what was lost.</figcaption></figure><figure><a href="img/portal-costs.png"><img src="img/portal-costs.png" alt="Costs page" loading="lazy"></a><figcaption>Costs: profit waterfall, supplier statement and owner share for the period.</figcaption></figure><h2>Decisions I would defend in an interview</h2>
+<h2>The interface</h2><style>figure{margin:22px 0}figure img{width:100%;border:1px solid #e3e5ea;border-radius:10px;background:#fff}figcaption{font-size:15px;color:#667085;margin-top:6px}</style><figure><a href="img/portal-home.webp"><img src="img/portal-home.webp" alt="Portal home" loading="lazy"></a><figcaption>Home: sales, returns, what the platforms took, profit, and the supplier balance, with a profit bridge that closes to the cent.</figcaption></figure><figure><a href="img/portal-orders.webp"><img src="img/portal-orders.webp" alt="Orders page" loading="lazy"></a><figcaption>Orders: every line with fees, cost, prep and result, filterable and exportable to Excel.</figcaption></figure><figure><a href="img/portal-returns.webp"><img src="img/portal-returns.webp" alt="Returns page" loading="lazy"></a><figcaption>Returns: where the returned money went, and what was lost.</figcaption></figure><figure><a href="img/portal-costs.webp"><img src="img/portal-costs.webp" alt="Costs page" loading="lazy"></a><figcaption>Costs: profit waterfall, supplier statement and owner share for the period.</figcaption></figure><h2>Decisions I would defend in an interview</h2>
 <h3>Isolation lives in the database</h3>
 <p>Each partner is limited to their own account by row-level security, and the views run with the caller's rights. The anonymous role has no permissions at all. Hiding things in the interface would not be enough, so I did not rely on it.</p>
 <h3>Publish less</h3>
@@ -40,7 +40,7 @@
 <h3>Access is a controlled process</h3>
 <p>Self sign-up is closed. A script creates users, refuses any real address without a named approval, and can disable or remove a user in one command. An admin account has two-factor sign-in. Disabling a partner account removes their data at the next sync.</p>
 <h3>Test the promise, not just the code</h3>
-<p>An automated test signs in as different users and checks that none can read another account's rows. It runs on every deploy and must report zero failures.</p>
+<p>An automated test signs in as different users and checks that none can read another account's rows. It runs before every deploy and must report zero failures.</p>
 
 <h2>What partners can do</h2>
 <table><tr><th>Question</th><th>Where it is answered</th></tr>
@@ -58,6 +58,10 @@
 <li>A runbook documents first-time setup, adding a partner, stopping an account and emergency shutdown.</li>
 </ul>
 
+<h2>Version 3: a mobile-first redesign (in progress)</h2>
+<p>I audited every page of the first version. It had 25 pages, five different figures for the same balance and admin tools mixed in with partner pages. Version 3 cuts this to a few screens that answer the partner's real questions first: what did I earn this month, where did the money go, and what is still open. Partners mostly open it on their phones, so it is designed for a phone first. The screens below run on generated sample data; no client names or figures appear.</p>
+<figure><a href="img/portal-v3-account-desktop.webp"><img src="img/portal-v3-account-desktop.webp" alt="Version 3 account screen on desktop with sample data" loading="lazy"></a><figcaption>Account screen: what the partner earned this month, where each pound went from sales to what is left, sales by week, and each platform side by side.</figcaption></figure>
+<div style="display:flex;gap:16px;flex-wrap:wrap"><figure style="flex:1 1 260px"><a href="img/portal-v3-orders-mobile.webp"><img src="img/portal-v3-orders-mobile.webp" alt="Version 3 orders screen on a phone with sample data" loading="lazy"></a><figcaption>Orders on a phone: profit per order, with estimated fees marked until the platform statement arrives.</figcaption></figure><figure style="flex:1 1 260px"><a href="img/portal-v3-returns-mobile.webp"><img src="img/portal-v3-returns-mobile.webp" alt="Version 3 returns screen on a phone with sample data" loading="lazy"></a><figcaption>Returns and claims: open cases, the most the partner could still lose, and the next step for each return.</figcaption></figure></div>
 <h2>What I would improve next</h2>
 <p>Enforce two-factor sign-in inside the database policies, not only in the interface, and connect the daily sync to the scheduler so it no longer depends on a manual run.</p>
 </main></body></html>
